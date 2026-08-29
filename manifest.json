@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Cora Realtime Browser Agent",
+  "version": "2.1.0",
+  "description": "Realtime voice and dependency-aware managed browser tasks",
+  "permissions": ["activeTab", "tabs", "scripting", "sessions", "webNavigation", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true         
+    }
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_title": "Click Assistant"
+  },
+  "commands": {
+    "interrupt-cora": {
+      "suggested_key": {
+        "default": "Alt+C"
+      },
+      "description": "Interrupt Cora"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "cora_logo.png",
+        "cora.png",
+        "icon.png",
+        "vendor/katex/*.css",
+        "vendor/katex/*.mjs",
+        "vendor/katex/fonts/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

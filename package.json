@@ -1,0 +1,12 @@
+{
+  "name": "cora-realtime-extension",
+  "version": "2.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:live": "playwright test --config=playwright.config.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.54.1"
+  }
+}
